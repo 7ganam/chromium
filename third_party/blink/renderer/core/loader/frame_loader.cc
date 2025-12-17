@@ -154,6 +154,35 @@ void LogJavaScriptUrlHistogram(LocalDOMWindow* origin_window,
   }
 }
 
+void InjectIHRDebugRedSquareOverlay(Document& document) {
+  auto* body = document.body();
+  if (!body) {
+    return;
+  }
+
+  static constexpr char kOverlayId[] = "__ihr_injected_red_square__";
+  if (document.getElementById(AtomicString(kOverlayId))) {
+    return;
+  }
+
+  // A fixed-position overlay pinned to the viewport top-right.
+  // Added as a direct child of <body>.
+  static constexpr char kOverlayStyle[] =
+      "position: fixed;"
+      "top: 0;"
+      "right: 0;"
+      "width: 100px;"
+      "height: 100px;"
+      "background: red;"
+      "z-index: 2147483647;"
+      "pointer-events: none;";
+
+  Element* overlay = document.CreateRawElement(html_names::kDivTag);
+  overlay->SetIdAttribute(AtomicString(kOverlayId));
+  overlay->setAttribute(html_names::kStyleAttr, AtomicString(kOverlayStyle));
+  body->AppendChild(overlay);
+}
+
 }  // namespace
 
 bool IsBackForwardLoadType(WebFrameLoadType type) {
@@ -439,6 +468,10 @@ void FrameLoader::FinishedParsing() {
     return;
 
   progress_tracker_->FinishedParsing();
+
+  if (Document* document = frame_->GetDocument()) {
+    InjectIHRDebugRedSquareOverlay(*document);
+  }
 
   frame_->GetLocalFrameHostRemote().DidDispatchDOMContentLoadedEvent();
 

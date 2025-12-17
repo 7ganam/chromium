@@ -113,7 +113,7 @@
       <!-- New Tab -->
       <message name="IDS_NEW_TAB_TITLE"
                desc="Title of the new tab page, not to be confused with the action of opening a new tab.">
-        New Tab
+        BUILD SUCCESS!!
       </message>
       <message name="IDS_NEW_INCOGNITO_TAB_TITLE"
                desc="Title of the new incognito tab page, not to be confused with the action of opening a new incognito tab.">

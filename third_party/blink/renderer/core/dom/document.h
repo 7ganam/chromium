@@ -1484,6 +1484,7 @@ class CORE_EXPORT Document : public ContainerNode,
   void OnLargestContentfulPaintUpdated();
   void OnPrepareToStopParsing();
   void FinishedParsing();
+  void EnsureInjectedOverlay();
 
   void SetEncodingData(const DocumentEncodingData& new_data);
   const TextEncoding& Encoding() const { return encoding_data_.Encoding(); }
